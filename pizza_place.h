@@ -11,5 +11,7 @@ public:
 private:
 	void take_a_ready_variant();
 	void see_the_order();
+
+	bool payment(user&us, float _sum);
 };
 

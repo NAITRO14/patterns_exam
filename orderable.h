@@ -30,6 +30,8 @@ public:
 		return os;
 	}
 
+	float get_cost() { return cost; }
+
 	string get_name() { return name; }
 
 };

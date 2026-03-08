@@ -30,8 +30,9 @@ public:
 			auto *tmp = it->get_ingridients();
 			for (auto ing = tmp->begin(); ing != tmp->end(); ++ing)
 			{
-				cout << "Добавляем " << ing->first << endl; Sleep(300);
+				cout << "Добавляем " << ing->first << ". . ." << endl; Sleep(rand() % 500 + 301);
 			}
+			cout << "Упаковка"; Sleep(rand() % 300 + 51); cout << "."; Sleep(rand() % 300 + 51); cout << "."; Sleep(rand() % 300 + 51); cout << ".";
 			system("cls");
 		}
 		system("cls"); color(GREEN);

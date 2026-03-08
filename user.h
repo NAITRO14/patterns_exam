@@ -19,14 +19,25 @@ public:
 		money = _money;
 	}
 
+	float get_money() {
+		return money;
+	}
+
 	string get_id()
 	{
 		return id;
 	}
 
-	void pay(float _sum)
+	bool pay(float _sum)
 	{
-		money -= _sum;
+		if (money >= _sum)
+		{
+			money -= _sum;
+			return true;
+		}
+		return false;
+
+
 	}
 };
 
@@ -56,9 +67,14 @@ public:
 		name = _n;
 	}
 
-	void pay(float _sum)
+	bool pay(float _sum)
 	{
-		acc.pay(_sum);
+		if (acc.pay(_sum))
+		{
+			cout << "Остаток: " << acc.get_money() << endl;
+			return true;
+		}
+		return false;
 	}
 
 };
