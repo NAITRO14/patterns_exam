@@ -1,49 +1,43 @@
 ﻿#pragma once
-#include "pizza.h"
+#include "orderable.h"
 
 enum meal{four_cheeses_key, margarita_key, pepperoni_key, my_key};
 
-class director
-{
-public:
-	void construct(pizza* p) 
-	{
-		p->add_tomato_sauce();
-		p->add_mozzarella_cheese();
-		p->add_basil();
-		p->add_olive_oil();
-		p->add_pepperoni();
-		p->add_pineapple();
-		p->add_tomato();
-		p->add_pomodoro_sauce();
-		p->add_smoked_sausage();
-	}
-};
-
 class pizza_creator
 {
-	pizza* p;
-public:
-	pizza* make_pizza(meal key)
-	{
-		p = nullptr;
-		switch (key)
-		{
-		case(pepperoni_key):
-		{
-			p = new pepperoni();
-		}break;
-		case(margarita_key):
-		{
-			p = new margarita();
-		}break;
-		}
 
-		director d;
-		d.construct(p);
-		
-		return p;
+public:
+	void cook(list <orderable*> order)
+	{
+		system("cls");
+		for (auto it : order)
+		{
+			
+			it->add_tomato_sauce();
+			it->add_mozzarella_cheese(); 
+			it->add_basil();
+			it->add_olive_oil();
+			it->add_pepperoni();
+			it->add_pineapple();
+			it->add_tomato();
+			it->add_pomodoro_sauce();
+			it->add_smoked_sausage();
+			it->add_gorgonzola_cheese();
+			it->add_parmesan_cheese();
+			it->add_emmental_cheese();
+
+			cout << "========== Готовим " << *it << "==========" << endl;
+			auto *tmp = it->get_ingridients();
+			for (auto ing = tmp->begin(); ing != tmp->end(); ++ing)
+			{
+				cout << "Добавляем " << ing->first << endl; Sleep(300);
+			}
+			system("cls");
+		}
+		system("cls"); color(GREEN);
+		cout << "Готово!" << endl; color(WHITE); Sleep(200);
 	}
+	
 
 };
 

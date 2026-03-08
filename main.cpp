@@ -1,14 +1,15 @@
 ﻿#include "includes.h"
 #include "pizza_creator.h"
-#include <vector>
-
+#include "pizza_place.h"
+#include "user.h"
 
 int main()
 {
 	setlocale(LC_ALL, "ru");
+	user u1("u1");
+	u1.set_money(5000);
+	
+	pizza_place place;
 
-	pizza_creator builder;
-	pizza* p = builder.make_pizza(margarita_key);
-
-	p->show();
+	place.take_an_order(u1);
 }

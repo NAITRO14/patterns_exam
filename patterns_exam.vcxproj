@@ -124,11 +124,12 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="main.cpp" />
-    <ClCompile Include="piza_place.cpp" />
+    <ClCompile Include="pizza_place.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="includes.h" />
-    <ClInclude Include="piza_place.h" />
+    <ClInclude Include="orderable.h" />
+    <ClInclude Include="pizza_place.h" />
     <ClInclude Include="pizza.h" />
     <ClInclude Include="pizza_creator.h" />
     <ClInclude Include="user.h" />

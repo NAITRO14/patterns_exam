@@ -12,7 +12,7 @@ public:
 		id = _id;
 		money = 0;
 	}
-	account() {}
+	account() { money = 0; id = "none"; }
 
 	void set_money(float _money)
 	{
@@ -43,6 +43,11 @@ public:
 	string get_accID()
 	{
 		return acc.get_id();
+	}
+
+	void set_money(float _sum)
+	{
+		acc.set_money(_sum);
 	}
 
 public:
