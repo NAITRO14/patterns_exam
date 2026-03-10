@@ -25,7 +25,8 @@ void pizza_place::take_an_order(user& us)
 		}break;
 		case 4:
 		{
-			see_the_order(us);
+			/*pizza_creator kitchen;
+			kitchen.cook(order);*/
 		}break;
 		}
 	}
