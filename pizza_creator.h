@@ -26,13 +26,17 @@ public:
 			it->add_parmesan_cheese();
 			it->add_emmental_cheese();
 
-			cout << "========== Готовим " << *it << "==========" << endl;
+			it->make_four_cheeses();
+			it->make_pepperoni();
+			it->make_margarita();
+
+			cout << "========== Готовим \"" << *it << "\"==========" << endl;
 			auto *tmp = it->get_ingridients();
 			for (auto ing = tmp->begin(); ing != tmp->end(); ++ing)
 			{
 				cout << "Добавляем " << ing->first << ". . ." << endl; Sleep(rand() % 500 + 301);
 			}
-			cout << "Упаковка"; Sleep(rand() % 300 + 51); cout << "."; Sleep(rand() % 300 + 51); cout << "."; Sleep(rand() % 300 + 51); cout << ".";
+			cout << "Упаковка"; Sleep(rand() % 500 + 51); cout << "."; Sleep(rand() % 400 + 51); cout << "."; Sleep(rand() % 400 + 51); cout << "."; Sleep(rand() % 400 + 51);
 			system("cls");
 		}
 		system("cls"); color(GREEN);

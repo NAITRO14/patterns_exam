@@ -32,7 +32,7 @@ public:
 class pepperoni : public pizza
 {
 public:
-    pepperoni() { name = "Пицца \"Пепперони\" "; cost = 750; }
+    pepperoni() { name = "Пицца \"Пепперони\""; cost = 750; }
 
     void add_mozzarella_cheese()
     {
@@ -52,14 +52,14 @@ public:
     }
     void add_smoked_sausage()
     {
-        set_pair("Копченная колбаса", true);
+        set_pair("Копченая колбаса", true);
     }
 };
 
 class margarita : public pizza
 {
 public:
-    margarita() { name = "Пицца \"Маргарита\" "; cost = 600; }
+    margarita() { name = "Пицца \"Маргарита\""; cost = 600; }
 
     void add_tomato_sauce()
     {
@@ -86,7 +86,7 @@ public:
 class four_cheeses : public pizza
 {
 public:
-    four_cheeses() { name = "Пицца \"4 сыра\" "; cost = 400; }
+    four_cheeses() { name = "Пицца \"4 сыра\""; cost = 400; }
 
     void add_mozzarella_cheese()
     {

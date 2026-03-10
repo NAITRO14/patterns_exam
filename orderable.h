@@ -24,6 +24,11 @@ public:
 	virtual void add_emmental_cheese() {};
 	virtual map<string, bool>* get_ingridients() = 0;
 
+	virtual void make_four_cheeses() {};
+	virtual void make_margarita() {};
+	virtual void make_pepperoni() {};
+
+
 	//НЕ ДОБАВЛЯЕТ ENDL!!!
 	friend ostream& operator<<(ostream& os, const orderable& ord){
 		cout << ord.name;

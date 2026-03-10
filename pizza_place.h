@@ -10,8 +10,10 @@ public:
 
 private:
 	void take_a_ready_variant();
-	void see_the_order();
+	void take_a_combo();
+	void see_the_order(user& us);
 
 	bool payment(user&us, float _sum);
+	void new_session();
 };
 

@@ -127,6 +127,7 @@
     <ClCompile Include="pizza_place.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="combo.h" />
     <ClInclude Include="includes.h" />
     <ClInclude Include="orderable.h" />
     <ClInclude Include="pizza_place.h" />

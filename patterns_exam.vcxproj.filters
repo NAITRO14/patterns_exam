@@ -44,5 +44,8 @@
     <ClInclude Include="orderable.h">
       <Filter>builder</Filter>
     </ClInclude>
+    <ClInclude Include="combo.h">
+      <Filter>builder</Filter>
+    </ClInclude>
   </ItemGroup>
 </Project>

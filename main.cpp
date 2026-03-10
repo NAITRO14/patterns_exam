@@ -8,7 +8,7 @@ int main()
 	setlocale(LC_ALL, "ru"); srand(time(NULL));
 
 	user u1("u1");
-	u1.set_money(1000);
+	u1.set_money(5000);
 	
 	pizza_place place;
 
