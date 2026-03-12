@@ -1,144 +1,56 @@
 ﻿#pragma once
 #include "includes.h"
+#include "ingridient.h"
 
-class pizza
+//главый интерфейс
+class menu_position
 {
-	map<string, bool> structure;
 protected:
-    float cost;
-    string name;
+	string name;
+	float cost;
 public:
-    void set_pair(string key, bool value)
-    {
-        structure.emplace(make_pair(key, value));
-    }
-
-    //НЕ ДОБАВЛЯЕТ ENDL!!!
-    friend ostream& operator<<(ostream& os, const pizza& ord) {
-        cout << ord.name;
-        return os;
-    }
-
-    float get_cost() { return cost; }
-
-    string get_name() { return name; }
-
-public:
-    pizza() {}
-    ~pizza() = default;
-
-    virtual void add_tomato_sauce() {};
-    virtual void add_mozzarella_cheese() {};
-    virtual void add_basil() {};
-    virtual void add_olive_oil() {};
-    virtual void add_pepperoni() {};
-    virtual void add_pineapple() {};
-    virtual void add_tomato() {};
-    virtual void add_pomodoro_sauce() {};
-    virtual void add_smoked_sausage() {};
-    virtual void add_gorgonzola_cheese() {};
-    virtual void add_parmesan_cheese() {};
-    virtual void add_emmental_cheese() {};
-    
-    void show()
-    {
-        cout << "========== Заказ \"" << name << "\"==========" << endl;
-        for (auto it = structure.begin(); it != structure.end(); ++it)
-        {
-            cout << it->first << endl;
-        }
-    }
-
-    map<string, bool>* get_ingridients()
-    {
-        return &structure;
-    }
-
-    void add_dough()
-    {
-        set_pair("Тесто", 1);
-    }
-
+	virtual void show() = 0;
+	virtual float get_cost() = 0;
+	virtual ~menu_position() = default;
+	virtual map<ingridient*, int> get_ingridients() = 0;
 };
 
-class pepperoni : public pizza
+//класс пиццы
+class pizza : public menu_position
 {
+protected:
+	map<ingridient*, int> ings;
 public:
-    pepperoni() { name = "Пицца \"Пепперони\""; cost = 750; }
+	void add(ingridient* ing)
+	{
+		auto it = ings.find(ing);
+		if (it != ings.end())
+		{
+			it->second++;
+		}
+		else
+		{
+			ings[ing] = 1;
+		}
+	}
 
-    void add_mozzarella_cheese()
-    {
-        set_pair("Сыр моцарелла", true);
-    }
-    void add_pepperoni()
-    {
-        set_pair("Пепперони", true);
-    }
-    void add_tomato()
-    {
-        set_pair("Свежие томаты", true);
-    }
-    void add_pomodoro_sauce()
-    {
-        set_pair("Соус помадоро", true);
-    }
-    void add_smoked_sausage()
-    {
-        set_pair("Копченая колбаса", true);
-    }
-};
+	void show()
+	{
+		cout << "Состав пиццы \"" << name << "\"" << endl;
+		for (auto& x : this->get_ingridients())
+		{
+			cout << x.first->get_name() << " " << x.second << " шт." << endl;
+		}
+	}
 
-class margarita : public pizza
-{
 public:
-    margarita() { name = "Пицца \"Маргарита\""; cost = 600; }
+	pizza() { name = "none"; cost = 0; }
 
-    void add_tomato_sauce()
-    {
-        set_pair("Томатный соус", true);
-    }
-    void add_mozzarella_cheese()
-    {
-        set_pair("Сыр моцарелла", true);
-    }
-    void add_tomato()
-    {
-        set_pair("Свежие томаты", true);
-    }
-    void add_basil()
-    {
-        set_pair("Базилик", true);
-    }
-    void add_olive_oil()
-    {
-        set_pair("Оливковое масло", true);
-    }
+	map<ingridient*, int> get_ingridients() { return ings; }
+
+	void set_name(string _name) { name = _name; }
+	void set_cost(float _cost) { cost = _cost; }
+
+	string get_name() { return name; }
+	float get_cost() { return cost; }
 };
-
-class four_cheeses : public pizza
-{
-public:
-    four_cheeses() { name = "Пицца \"4 сыра\""; cost = 400; }
-
-    void add_mozzarella_cheese()
-    {
-        set_pair("Сыр моцарелла", true);
-    }
-
-    void add_gorgonzola_cheese()
-    {
-        set_pair("Сыр горгонзола", true);
-    }
-
-    void add_parmesan_cheese()
-    {
-        set_pair("Сыр пармизан", true);
-    }
-
-    void add_emmental_cheese()
-    {
-        set_pair("Сыр эмменталь", true);
-    }
-};
-
-
