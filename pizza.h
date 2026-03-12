@@ -1,21 +1,48 @@
 ﻿#pragma once
-#include "orderable.h"
+#include "includes.h"
 
-class pizza : public orderable
+class pizza
 {
 	map<string, bool> structure;
-	
+protected:
+    float cost;
+    string name;
+public:
+    void set_pair(string key, bool value)
+    {
+        structure.emplace(make_pair(key, value));
+    }
+
+    //НЕ ДОБАВЛЯЕТ ENDL!!!
+    friend ostream& operator<<(ostream& os, const pizza& ord) {
+        cout << ord.name;
+        return os;
+    }
+
+    float get_cost() { return cost; }
+
+    string get_name() { return name; }
+
 public:
     pizza() {}
     ~pizza() = default;
 
-	void set_pair(string key, bool value)
-	{
-		structure.emplace(make_pair(key, value));
-	}
+    virtual void add_tomato_sauce() {};
+    virtual void add_mozzarella_cheese() {};
+    virtual void add_basil() {};
+    virtual void add_olive_oil() {};
+    virtual void add_pepperoni() {};
+    virtual void add_pineapple() {};
+    virtual void add_tomato() {};
+    virtual void add_pomodoro_sauce() {};
+    virtual void add_smoked_sausage() {};
+    virtual void add_gorgonzola_cheese() {};
+    virtual void add_parmesan_cheese() {};
+    virtual void add_emmental_cheese() {};
     
     void show()
     {
+        cout << "========== Заказ \"" << name << "\"==========" << endl;
         for (auto it = structure.begin(); it != structure.end(); ++it)
         {
             cout << it->first << endl;
@@ -25,6 +52,11 @@ public:
     map<string, bool>* get_ingridients()
     {
         return &structure;
+    }
+
+    void add_dough()
+    {
+        set_pair("Тесто", 1);
     }
 
 };

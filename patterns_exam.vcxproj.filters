@@ -41,11 +41,8 @@
     <ClInclude Include="pizza.h">
       <Filter>builder</Filter>
     </ClInclude>
-    <ClInclude Include="orderable.h">
-      <Filter>builder</Filter>
-    </ClInclude>
-    <ClInclude Include="combo.h">
-      <Filter>builder</Filter>
+    <ClInclude Include="decorator.h">
+      <Filter>Файлы заголовков</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

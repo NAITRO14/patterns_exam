@@ -1,6 +1,5 @@
 ﻿#include "pizza_place.h"
 #include "pizza_creator.h"
-#include "combo.h"
 
 void pizza_place::take_an_order(user& us)
 {
@@ -80,7 +79,7 @@ void pizza_place::take_a_combo()
 		{
 		case 1:
 		{
-			order.push_back(new twelve_cheeses);
+			/*order.push_back(new twelve_cheeses);*/
 		}break;
 		case 2:
 		{
@@ -162,7 +161,7 @@ void pizza_place::see_the_order(user& us)
 			cout << "Оплачено!" << endl; color(WHITE); Sleep(300);
 
 			pizza_creator kitchen;
-			kitchen.cook(order);
+			/*kitchen.cook(order);*/
 
 			new_session();
 			return;

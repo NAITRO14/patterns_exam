@@ -3,14 +3,20 @@
 #include "pizza_place.h"
 #include "user.h"
 
+#include "decorator.h"
+
 int main()
 {
 	setlocale(LC_ALL, "ru"); srand(time(NULL));
 
-	user u1("u1");
-	u1.set_money(5000);
-	
-	pizza_place place;
+	pizza_creator cr;
+	director d;
 
-	place.take_an_order(u1);
+	pizza* p = new decorator(new pizza);
+	p = new tomato_sause_ing(p);
+	
+
+	d.cook(p);
+
+	p->show();
 }

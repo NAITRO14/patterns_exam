@@ -4,7 +4,7 @@
 
 class pizza_place
 {
-	list <orderable*> order;
+	list <pizza*> order;
 public:
 	void take_an_order(user& us);
 
