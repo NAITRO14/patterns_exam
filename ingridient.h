@@ -1,4 +1,5 @@
 ﻿#pragma once
+#include <iostream>
 #include <string>
 using namespace std;
 
@@ -14,6 +15,13 @@ public:
 
 	string get_name() { return name; }
 	float get_cost() { return cost; }
+
+	friend ostream& operator <<(ostream& os, const ingridient& ing);
+	bool operator<(const ingridient& other) const 
+	{
+		return name < other.name;
+	}
+	
 };
 
 //фабрика

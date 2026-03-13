@@ -10,11 +10,8 @@ int main()
 	pizza_builder b;
 	director d;
 
-	combo* c1 = new combo("Угоди всем!");
-	c1->add(d.make_four_cheeses(&b));
-	c1->add(d.make_margarita(&b));
-	c1->add(d.make_pepperoni(&b));
+	pizza* p = new decorator(d.make_margarita(&b));
+	p = new basil_decorator(new pepperoni_decorator(new tomatoes_decorator(new basil_decorator(new pepperoni_decorator(p)))));
 
-	c1->show();
-	c1->show_ingridients();
+	p->show();
 }

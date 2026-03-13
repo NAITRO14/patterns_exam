@@ -14,7 +14,7 @@ public:
 	{
 		dough_factory f;
 		ingridient* ing = f.produce();
-		p->add(ing);
+		p->add(*ing);
 		p->set_cost(p->get_cost() + ing->get_cost());
 	}
 
@@ -22,7 +22,7 @@ public:
 	{
 		mozzarella_factory f;
 		ingridient* ing = f.produce();
-		p->add(ing);
+		p->add(*ing);
 		p->set_cost(p->get_cost() + ing->get_cost());
 	}
 
@@ -30,7 +30,7 @@ public:
 	{
 		parmesan_factory f;
 		ingridient* ing = f.produce();
-		p->add(ing);
+		p->add(*ing);
 		p->set_cost(p->get_cost() + ing->get_cost());
 	}
 
@@ -38,7 +38,7 @@ public:
 	{
 		emmental_factory f;
 		ingridient* ing = f.produce();
-		p->add(ing);
+		p->add(*ing);
 		p->set_cost(p->get_cost() + ing->get_cost());
 	}
 
@@ -46,7 +46,7 @@ public:
 	{
 		gorgonzola_factory f;
 		ingridient* ing = f.produce();
-		p->add(ing);
+		p->add(*ing);
 		p->set_cost(p->get_cost() + ing->get_cost());
 	}
 
@@ -54,7 +54,7 @@ public:
 	{
 		pepperoni_factory f;
 		ingridient* ing = f.produce();
-		p->add(ing);
+		p->add(*ing);
 		p->set_cost(p->get_cost() + ing->get_cost());
 	}
 
@@ -62,7 +62,7 @@ public:
 	{
 		tomato_sauce_factory f;
 		ingridient* ing = f.produce();
-		p->add(ing);
+		p->add(*ing);
 		p->set_cost(p->get_cost() + ing->get_cost());
 	}
 
@@ -70,7 +70,7 @@ public:
 	{
 		tomatoes_factory f;
 		ingridient* ing = f.produce();
-		p->add(ing);
+		p->add(*ing);
 		p->set_cost(p->get_cost() + ing->get_cost());
 	}
 
@@ -78,7 +78,7 @@ public:
 	{
 		basil_factory f;
 		ingridient* ing = f.produce();
-		p->add(ing);
+		p->add(*ing);
 		p->set_cost(p->get_cost() + ing->get_cost());
 	}
 };
