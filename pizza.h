@@ -11,8 +11,9 @@ protected:
 public:
 	virtual void show() = 0;
 	virtual float get_cost() = 0;
-	virtual ~menu_position() = default;
+	virtual string get_name() = 0;
 	virtual map<ingridient*, int> get_ingridients() = 0;
+	virtual ~menu_position() = default;
 };
 
 //класс пиццы
@@ -53,4 +54,77 @@ public:
 
 	string get_name() { return name; }
 	float get_cost() { return cost; }
+};
+
+class combo : public menu_position
+{
+	list<menu_position*> poss;
+public:
+	combo(string _name) { name = _name; cost = 0; }
+	combo() { name = "none"; cost = 0; }
+
+	void add(menu_position* pos)
+	{
+		poss.push_back(pos);
+	}
+
+	void show()
+	{
+		short ind = 1;
+		cout << "========= Комбо \"" << name << "\"==========" << endl;
+		for (auto& x : poss)
+		{
+			cout << ind << "|" << x->get_name() << endl;
+			ind += 1;
+		}
+	}
+
+	void show_ingridients()
+	{
+		auto ings = this->get_ingridients();
+		short ind = 1;
+		
+		cout << "Комбо \"" << name << "\"" << " содержит:" << endl;
+		for (auto it = ings.begin(); it != ings.end(); ++it)
+		{
+			cout << ind << "|" << it->first->get_name() << endl;
+			ind += 1;
+		}
+	}
+
+public:
+	string get_name() { return name; }
+	void set_name(string _name) { name = _name; }
+	map<ingridient*, int> get_ingridients()
+	{
+		map<ingridient*, int> ings;
+
+		for (auto& x : poss)
+		{
+			for (auto& y : x->get_ingridients())
+			{
+				auto it = ings.find(y.first);
+				if (it != ings.end())
+				{
+					it->second++;
+				}
+				else
+				{
+					ings[y.first] = 1;
+				}
+			}
+			
+		}
+		return ings;
+	}
+	float get_cost()
+	{
+		float res = 0;
+		for (auto& x : poss)
+		{
+			res += x->get_cost();
+		}
+
+		return res;
+	}
 };
