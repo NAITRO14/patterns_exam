@@ -6,17 +6,25 @@ class decorator : public pizza
 {
 protected:
 	pizza* p;
-	map<ingridient*, int> new_ings;
+	map<ingridient, int> new_ings;
 public:
-	decorator(pizza* _p) : p(_p) {}
+	decorator(pizza* _p) : p(_p) 
+	{
+		if (p->get_name().empty())
+		{
+			p->set_name("Своя пицца");
+			return;
+		}
+		p->set_name(p->get_name() + " + добавки");
+	}
 	decorator() : p(nullptr) {}
 
-	map<ingridient*, int> get_ingridients() override
+	map<ingridient, int> get_ingridients() override
 	{
 		auto res = p->get_ingridients();
 		for (auto &x : new_ings)
 		{
-			auto it = res.find(x.first); // поиск работает неправильно!
+			auto it = res.find(x.first);
 			if (it != res.end())
 			{
 				it->second++;
@@ -33,6 +41,8 @@ public:
 	{
 		return p->get_cost();
 	}
+
+	string get_name() override { return p->get_name(); }
 };
 
 class mozzarella_decorator : public decorator
@@ -44,7 +54,7 @@ public:
 		mozzarella_factory f;
 		ingridient* ing = f.produce();
 		cost = ing->get_cost();
-		new_ings[ing] = 1;
+		new_ings[*ing] = 1;
 	}
 
 	float get_cost() override
@@ -62,7 +72,7 @@ public:
 		parmesan_factory f;
 		ingridient* ing = f.produce();
 		cost = ing->get_cost();
-		new_ings[ing] = 1;
+		new_ings[*ing] = 1;
 	}
 	float get_cost() override
 	{
@@ -79,7 +89,7 @@ public:
 		gorgonzola_factory f;
 		ingridient* ing = f.produce();
 		cost = ing->get_cost();
-		new_ings[ing] = 1;
+		new_ings[*ing] = 1;
 	}
 	float get_cost() override
 	{
@@ -96,7 +106,7 @@ public:
 		emmental_factory f;
 		ingridient* ing = f.produce();
 		cost = ing->get_cost();
-		new_ings[ing] = 1;
+		new_ings[*ing] = 1;
 	}
 	float get_cost() override
 	{
@@ -113,7 +123,7 @@ public:
 		pepperoni_factory f;
 		ingridient* ing = f.produce();
 		cost = ing->get_cost();
-		new_ings[ing] = 1;
+		new_ings[*ing] = 1;
 	}
 	float get_cost() override
 	{
@@ -130,7 +140,7 @@ public:
 		tomato_sauce_factory f;
 		ingridient* ing = f.produce();
 		cost = ing->get_cost();
-		new_ings[ing] = 1;
+		new_ings[*ing] = 1;
 	}
 	float get_cost() override
 	{
@@ -147,7 +157,7 @@ public:
 		tomatoes_factory f;
 		ingridient* ing = f.produce();
 		cost = ing->get_cost();
-		new_ings[ing] = 1;
+		new_ings[*ing] = 1;
 	}
 	float get_cost() override
 	{
@@ -164,7 +174,7 @@ public:
 		basil_factory f;
 		ingridient* ing = f.produce();
 		cost = p->get_cost() + ing->get_cost();
-		new_ings[ing] = 1;
+		new_ings[*ing] = 1;
 	}
 	float get_cost() override
 	{
