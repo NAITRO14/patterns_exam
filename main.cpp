@@ -7,11 +7,19 @@ int main()
 {
 	setlocale(LC_ALL, "ru"); srand(time(NULL));
 
-	pizza_builder b;
-	director d;
+	pizza_builder builder;
+	director dir;
 
-	pizza* p = new decorator(d.make_margarita(&b));
-	p = new basil_decorator(new pepperoni_decorator(new tomatoes_decorator(new basil_decorator(new pepperoni_decorator(p)))));
+	pizza* p = dir.make_margarita(&builder);
+	p = new pepperoni_decorator(new decorator(p));
 
-	p->show();
+	pizza* p2 = dir.make_four_cheeses(&builder);
+
+	combo* c = new combo;
+	c->add(p);
+	c->add(p2);
+
+	c->show();
+	cout << c->get_cost() << endl;
+	
 }
