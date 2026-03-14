@@ -125,6 +125,7 @@
   <ItemGroup>
     <ClCompile Include="ingridient.cpp" />
     <ClCompile Include="main.cpp" />
+    <ClCompile Include="pizza_place.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="decorator.h" />
@@ -133,6 +134,7 @@
     <ClInclude Include="order.h" />
     <ClInclude Include="pizza.h" />
     <ClInclude Include="pizza_builder.h" />
+    <ClInclude Include="pizza_place.h" />
   </ItemGroup>
   <ItemGroup>
     <None Include="ClassDiagram.cd" />

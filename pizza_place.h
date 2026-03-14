@@ -1,19 +1,26 @@
 ﻿#pragma once
 #include "pizza.h"
 #include "user.h"
+#include "order.h"
 
 class pizza_place
 {
-	list <pizza*> order;
+	order ord;
+	static list<string> ings;
 public:
 	void take_an_order(user& us);
+	
 
 private:
+	void decorate_pizza(pizza* _p);
 	void take_a_ready_variant();
 	void take_a_combo();
 	void see_the_order(user& us);
 
 	bool payment(user&us, float _sum);
 	void new_session();
+
+	bool remove_position();
+
 };
 

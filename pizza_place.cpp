@@ -1,5 +1,5 @@
 ﻿#include "pizza_place.h"
-#include "pizza_creator.h"
+#include "pizza_builder.h"
 
 void pizza_place::take_an_order(user& us)
 {
@@ -24,12 +24,27 @@ void pizza_place::take_an_order(user& us)
 		}break;
 		case 4:
 		{
-			/*pizza_creator kitchen;
-			kitchen.cook(order);*/
+			see_the_order(us);
 		}break;
 		}
 	}
 
+	
+}
+
+void pizza_place::decorate_pizza(pizza* _p)
+{
+	while (true)
+	{
+		cout << "Выбирете, что вы хотите добавить" << endl;
+		
+		short ind = 1;
+		for (const auto& x : ings)
+		{
+			cout << ind << "|" << x << endl;
+		}
+		system("pause");
+	}
 	
 }
 
@@ -42,24 +57,57 @@ void pizza_place::take_a_ready_variant()
 		cout << "========= Меню заказа =========" << endl;
 		cout << "Выберете пиццу:" << endl;
 		cout << "1|Пепперони\n2|Маргарита\n3|4 сыра" << endl;
+
+		cout << "===============================" << endl;
 		cout << "0 - выйти" << endl;
+		cout << "===============================" << endl;
 		enter_num(mang, 1); if (mang == 0) return;
+		pizza* p = nullptr;
+
+		pizza_builder b;
+		director d;
 
 		switch (mang)
 		{
 		case 1:
 		{
-			order.push_back(new pepperoni);
+			p = d.make_pepperoni(&b);
 		}break;
 		case 2:
 		{
-			order.push_back(new margarita);
+			p = d.make_margarita(&b);
 		}break;
 		case 3:
 		{
-			order.push_back(new four_cheeses);
+			p = d.make_four_cheeses(&b);
 		}break;
 		}
+
+		try{
+			if (p == nullptr) throw false;
+			system("cls"); short choose = -1;
+			cout << "Желаете какие-нибудь добавки к пицце?" << endl;
+			cout << "1|Да\n2|Нет" << endl;
+			enter_num(choose, 1);
+
+			switch (choose)
+			{
+			case 1:
+			{
+				decorate_pizza(p);
+			}break;
+			case 2:
+			{
+				ord.add(p);
+			}break;
+			}
+		}
+		catch (bool err)
+		{
+			color(YELLOW);
+			cout << "Пожалуйста, выберете пункт из меню" << endl; Sleep(1500); color(WHITE);
+		}
+		
 	}
 }
 
@@ -99,8 +147,7 @@ void pizza_place::see_the_order(user& us)
 	{
 		system("cls");
 		cout << "========= Ваш заказ =========" << endl;
-
-		if (order.empty())
+		if (ord.is_empty())
 		{
 			color(YELLOW);
 			cout << "Вы еще ничего не заказали :(" << endl; color(WHITE);
@@ -108,15 +155,19 @@ void pizza_place::see_the_order(user& us)
 		else
 		{
 			short ind = 1;
-			for (auto it : order)
+			for (auto it = ord.get_order().begin(); it != ord.get_order().end(); ++it)
 			{
-				cout << ind << "|" << *it << endl;
+				cout << ind << "|" << it->first.get_name() << "\tx" << it->second << endl;
 				ind += 1;
 			}
+
 		}
 
-		short mang = -1;
 		cout << "=============================" << endl;
+		cout << "Итоговая стоимость: " << ord.get_cost() << endl;
+		cout << "=============================" << endl;
+
+		short mang = -1;
 		cout << "Выберете действие: " << endl;
 		cout << "1|Подтвредить заказ\n2|Удалить позицию\n3|В меню" << endl;
 		enter_num(mang, 1);
@@ -126,7 +177,7 @@ void pizza_place::see_the_order(user& us)
 		case 1:
 		{
 			system("cls");
-			if (order.empty()) {
+			if (ord.is_empty()) {
 				color(YELLOW);
 				cout << "Заказ пуст, отмена оплаты"; Sleep(500); cout << "."; Sleep(400); cout << "."; Sleep(400); cout << "."; Sleep(400); color(WHITE);
 				return;
@@ -135,8 +186,8 @@ void pizza_place::see_the_order(user& us)
 			cout << "Ожидание оплаты"; Sleep(400); cout << "."; Sleep(500); cout << "."; Sleep(500); cout << ".";
 
 			float final_sum = 0;
-			for (auto it : order) {
-				final_sum += it->get_cost();
+			for (auto it = ord.get_order().begin(); it != ord.get_order().end(); ++it) {
+				final_sum += it->first.get_cost();
 			}
 
 			try {
@@ -160,41 +211,21 @@ void pizza_place::see_the_order(user& us)
 			system("cls"); color(GREEN);
 			cout << "Оплачено!" << endl; color(WHITE); Sleep(300);
 
-			pizza_creator kitchen;
-			/*kitchen.cook(order);*/
-
 			new_session();
 			return;
 		}break;
 		case 2:
 		{
-			system("cls");
-			if (order.empty()) {
-				color(YELLOW);
-				cout << "Заказ пуст"; Sleep(500); cout << "."; Sleep(400); cout << "."; Sleep(400); cout << "."; Sleep(400); color(WHITE);
-				return;
-			}
-			short ind = -1;
-			while (true)
+			if (remove_position())
 			{
-				system("cls");
-				cout << "Укажите индекс удаляемой позиции" << endl;
-				enter_num(ind, 1);
-
-				if (ind > 0 and ind <= order.size())break;
+				system("cls"); color(GREEN);
+				cout << "Удалено!" << endl; Sleep(300); color(WHITE);
 			}
-			
-			short cnt = 0;
-			for (auto it = order.begin(); it != order.end(); ++ it) {
-				if (cnt == ind - 1) {
-					order.erase(it);
-					break;
-				}
-				cnt += 1;
+			else
+			{
+				system("cls"); color(RED);
+				cout << "Отменено!" << endl; Sleep(300); color(WHITE);
 			}
-
-			system("cls"); color(GREEN);
-			cout << "Удалено!" << endl; Sleep(300); color(WHITE);
 
 		}break;
 		case 3:
@@ -217,7 +248,48 @@ void pizza_place::new_session()
 		t -= 1;
 	}
 	
-	order.clear();
+	ord.get_order().clear();
+}
+
+bool pizza_place::remove_position()
+{
+	system("cls");
+	if (ord.is_empty()) {
+		color(YELLOW);
+		cout << "Заказ пуст"; Sleep(500); cout << "."; Sleep(400); cout << "."; Sleep(400); cout << "."; Sleep(400); color(WHITE);
+		return false;
+	}
+	short to_del = -1;
+	while (true)
+	{
+		system("cls");
+		cout << "========= Ваш заказ =========" << endl;
+		short ind = 1;
+		for (auto it = ord.get_order().begin(); it != ord.get_order().end(); ++it)
+		{
+			cout << ind << "|" << it->first.get_name() << "\tx" << it->second << endl;
+			ind += 1;
+		}
+		cout << "=============================" << endl;
+
+		cout << "Укажите индекс удаляемой позиции" << endl;
+		cout << "0 - отмена" << endl;
+		enter_num(to_del, 1);
+
+		if (to_del == 0) return false;
+		if (to_del > 0 and to_del <= ord.get_order().size())break;
+	}
+
+	short cnt = 0;
+	for (auto it = ord.get_order().begin(); it != ord.get_order().end(); ++it) {
+		if (cnt == to_del - 1) {
+			ord.remove_pos(it);
+			break;
+		}
+		cnt += 1;
+	}
+
+	return true;
 }
 
 bool pizza_place::payment(user&us, float _sum)

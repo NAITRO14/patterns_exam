@@ -52,7 +52,13 @@ class order
 private:
 	void change_state()
 	{
-		state = state_fabric::get_state(ord.size());
+		int size = 0;
+		for (auto it = ord.begin(); it != ord.end(); ++it)
+		{
+			size += it->second;
+		}
+
+		state = state_fabric::get_state(size);
 	}
 public:
 	order() { state = state_fabric::get_state(0); }
@@ -67,7 +73,21 @@ public:
 		{
 			ord[*pos] = 1;
 		}
+		
 
+		change_state();
+	}
+
+	void remove_pos(map<menu_position, int>::iterator& it)
+	{
+		if (it->second > 1)
+		{
+			it->second--;
+		}
+		else
+		{
+			ord.erase(it);
+		}
 		change_state();
 	}
 
@@ -76,10 +96,20 @@ public:
 		float res = 0;
 		for (auto& x : ord) 
 		{
-			res += x.first.get_cost();
+			res += x.first.get_cost() * x.second;
 		}
 
 		return state->get_cost(res);
+	}
+
+	bool is_empty()
+	{
+		return ord.empty();
+	}
+
+	map<menu_position, int>& get_order()
+	{
+		return ord;
 	}
 
 
