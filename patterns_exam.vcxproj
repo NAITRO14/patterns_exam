@@ -130,6 +130,7 @@
     <ClInclude Include="decorator.h" />
     <ClInclude Include="includes.h" />
     <ClInclude Include="ingridient.h" />
+    <ClInclude Include="order.h" />
     <ClInclude Include="pizza.h" />
     <ClInclude Include="pizza_builder.h" />
   </ItemGroup>

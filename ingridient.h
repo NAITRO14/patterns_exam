@@ -13,8 +13,8 @@ public:
 	void set_name(string _name) { name = _name; }
 	void set_cost(float _cost) { cost = _cost; }
 
-	string get_name() { return name; }
-	float get_cost() { return cost; }
+	string get_name() const { return name; }
+	float get_cost() const { return cost; }
 
 	friend ostream& operator <<(ostream& os, const ingridient& ing);
 	bool operator<(const ingridient& other) const 

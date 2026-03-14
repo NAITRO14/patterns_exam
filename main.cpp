@@ -1,7 +1,6 @@
 ﻿#include "decorator.h"
-#include "pizza.h"
-#include "includes.h"
 #include "pizza_builder.h"
+#include "order.h"
 
 int main()
 {
@@ -11,15 +10,23 @@ int main()
 	director dir;
 
 	pizza* p = dir.make_margarita(&builder);
-	p = new pepperoni_decorator(new decorator(p));
+	p = new pepperoni_decorator(p);
+	cout << "Цена первой пиццы: " << p->get_cost() << endl;
 
 	pizza* p2 = dir.make_four_cheeses(&builder);
+	cout << "Цена второй пиццы: " << p2->get_cost() << endl;
 
-	combo* c = new combo;
+	combo* c = new combo("Эксклюзив");
 	c->add(p);
 	c->add(p2);
+	cout << "Цена комбо: " << c->get_cost() << endl;
 
-	c->show();
-	cout << c->get_cost() << endl;
+	order ord;
+	ord.add(p);
+	ord.add(p2);
+	ord.add(c);
+
+	cout << "Цена заказа: " << ord.get_cost() << endl;
+
 	
 }

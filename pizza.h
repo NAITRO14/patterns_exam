@@ -9,11 +9,16 @@ protected:
 	string name;
 	float cost;
 public:
-	virtual void show() = 0;
-	virtual float get_cost() = 0;
-	virtual string get_name() = 0;
-	virtual map<ingridient, int> get_ingridients() = 0;
+	virtual void show() {};
+	virtual float get_cost() const { return cost; }
+	virtual string get_name() const { return name; }
+	virtual map<ingridient, int> get_ingridients() const { map<ingridient, int> tmp; return tmp; }; // пустая реализация, чтобы не быть абстарктным
 	virtual ~menu_position() = default;
+
+	bool operator<(const menu_position& other) const
+	{
+		return name < other.name;
+	}
 };
 
 //класс пиццы
@@ -48,13 +53,13 @@ public:
 	pizza(string _name) { name = _name; cost = 0; }
 	pizza() { name = ""; cost = 0; }
 
-	map<ingridient, int> get_ingridients() { return ings; }
+	map<ingridient, int> get_ingridients() const { return ings; }
 
 	void set_name(string _name) { name = _name; }
 	void set_cost(float _cost) { cost = _cost; }
 
 	string get_name() { return name; }
-	float get_cost() { return cost; }
+	float get_cost() const { return cost; }
 };
 
 class combo : public menu_position
@@ -67,6 +72,7 @@ public:
 	void add(menu_position* pos)
 	{
 		poss.push_back(pos);
+		cost += pos->get_cost();
 	}
 
 	void show()
@@ -117,16 +123,5 @@ public:
 			
 		}
 		return ings;
-	}
-
-	float get_cost()
-	{
-		float res = 0;
-		for (auto& x : poss)
-		{
-			res += x->get_cost();
-		}
-
-		return res;
 	}
 };

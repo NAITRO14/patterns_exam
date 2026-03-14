@@ -12,17 +12,24 @@ public:
 	{
 		if (p->get_name().empty())
 		{
-			p->set_name("Своя пицца");
+			name = "Своя пицца";
 			return;
 		}
-		p->set_name(p->get_name() + " + добавки");
+		else
+		{
+			name = p->get_name() + " + добавки";
+		}
+		
 	}
 	decorator() : p(nullptr) {}
+	~decorator() override {
+		delete p;
+	}
 
-	map<ingridient, int> get_ingridients() override
+	map<ingridient, int> get_ingridients() const override
 	{
 		auto res = p->get_ingridients();
-		for (auto &x : new_ings)
+		for (const auto &x : new_ings)
 		{
 			auto it = res.find(x.first);
 			if (it != res.end())
@@ -37,147 +44,111 @@ public:
 		return res;
 	}
 
-	float get_cost() override
-	{
-		return p->get_cost();
+	void add_ingridient(const ingridient& ing, int count = 1) {
+		new_ings[ing] += count;
 	}
 
-	string get_name() override { return p->get_name(); }
+	float get_cost() const override
+	{
+		float base = p->get_cost();
+		float extra = 0;
+
+		for (const auto& ing : new_ings) 
+		{
+			extra += ing.first.get_cost() * ing.second;
+		}
+		return base + extra;
+	}
+
+	string get_name() const override { return name; }
 };
 
 class mozzarella_decorator : public decorator
 {
 public:
-	mozzarella_decorator(pizza* _p)
+	mozzarella_decorator(pizza* _p) : decorator(_p)
 	{
-		p = _p;
 		mozzarella_factory f;
 		ingridient* ing = f.produce();
-		cost = ing->get_cost();
-		new_ings[*ing] = 1;
-	}
-
-	float get_cost() override
-	{
-		return p->get_cost() + cost;
+		cost = ing->get_cost() + p->get_cost();
+		add_ingridient(*ing);
+		delete ing;
 	}
 };
 
-class parmesan_decorator : public decorator
-{
+class parmesan_decorator : public decorator {
 public:
-	parmesan_decorator(pizza* _p)
-	{
-		p = _p;
+	parmesan_decorator(pizza* _p) : decorator(_p) {
 		parmesan_factory f;
 		ingridient* ing = f.produce();
-		cost = ing->get_cost();
-		new_ings[*ing] = 1;
-	}
-	float get_cost() override
-	{
-		return p->get_cost() + cost;
+		cost = ing->get_cost() + p->get_cost();
+		add_ingridient(*ing);
+		delete ing;
 	}
 };
 
-class gorgonzola_decorator : public decorator
-{
+class gorgonzola_decorator : public decorator {
 public:
-	gorgonzola_decorator(pizza* _p)
-	{
-		p = _p;
+	gorgonzola_decorator(pizza* _p) : decorator(_p) {
 		gorgonzola_factory f;
 		ingridient* ing = f.produce();
-		cost = ing->get_cost();
-		new_ings[*ing] = 1;
-	}
-	float get_cost() override
-	{
-		return p->get_cost() + cost;
+		cost = ing->get_cost() + p->get_cost();
+		add_ingridient(*ing);
+		delete ing;
 	}
 };
 
-class emmental_decorator : public decorator
-{
+class emmental_decorator : public decorator {
 public:
-	emmental_decorator(pizza* _p)
-	{
-		p = _p;
+	emmental_decorator(pizza* _p) : decorator(_p) {
 		emmental_factory f;
 		ingridient* ing = f.produce();
-		cost = ing->get_cost();
-		new_ings[*ing] = 1;
-	}
-	float get_cost() override
-	{
-		return p->get_cost() + cost;
+		cost = ing->get_cost() + p->get_cost();
+		add_ingridient(*ing);
+		delete ing;
 	}
 };
 
-class pepperoni_decorator : public decorator
-{
+class pepperoni_decorator : public decorator {
 public:
-	pepperoni_decorator(pizza* _p)
-	{
-		p = _p;
+	pepperoni_decorator(pizza* _p) : decorator(_p) {
 		pepperoni_factory f;
 		ingridient* ing = f.produce();
-		cost = ing->get_cost();
-		new_ings[*ing] = 1;
-	}
-	float get_cost() override
-	{
-		return p->get_cost() + cost;
+		cost = ing->get_cost() + p->get_cost();
+		add_ingridient(*ing);
+		delete ing;
 	}
 };
 
-class tomato_sauce_decorator : public decorator
-{
+class tomato_sauce_decorator : public decorator {
 public:
-	tomato_sauce_decorator(pizza* _p)
-	{
-		p = _p;
+	tomato_sauce_decorator(pizza* _p) : decorator(_p) {
 		tomato_sauce_factory f;
 		ingridient* ing = f.produce();
-		cost = ing->get_cost();
-		new_ings[*ing] = 1;
-	}
-	float get_cost() override
-	{
-		return p->get_cost() + cost;
+		cost = ing->get_cost() + p->get_cost();
+		add_ingridient(*ing);
+		delete ing;
 	}
 };
 
-class tomatoes_decorator : public decorator
-{
+class tomatoes_decorator : public decorator {
 public:
-	tomatoes_decorator(pizza* _p)
-	{
-		p = _p;
+	tomatoes_decorator(pizza* _p) : decorator(_p) {
 		tomatoes_factory f;
 		ingridient* ing = f.produce();
-		cost = ing->get_cost();
-		new_ings[*ing] = 1;
-	}
-	float get_cost() override
-	{
-		return p->get_cost() + cost;
+		cost = ing->get_cost() + p->get_cost();
+		add_ingridient(*ing);
+		delete ing;
 	}
 };
 
-class basil_decorator : public decorator
-{
+class basil_decorator : public decorator {
 public:
-	basil_decorator(pizza* _p)
-	{
-		p = _p;
+	basil_decorator(pizza* _p) : decorator(_p) {
 		basil_factory f;
 		ingridient* ing = f.produce();
-		cost = p->get_cost() + ing->get_cost();
-		new_ings[*ing] = 1;
-	}
-	float get_cost() override
-	{
-		return p->get_cost() + cost;
+		cost = ing->get_cost() + p->get_cost();
+		add_ingridient(*ing);
+		delete ing;
 	}
 };
