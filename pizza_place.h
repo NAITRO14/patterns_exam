@@ -6,7 +6,7 @@
 class pizza_place
 {
 	order ord;
-	static list<string> ings;
+	static map<int, string> ings;
 public:
 	void take_an_order(user& us);
 	

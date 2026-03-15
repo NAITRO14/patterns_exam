@@ -6,6 +6,8 @@
 class price_state{
 public:
 	virtual float get_cost(float sum) = 0;
+
+	virtual string get_state() = 0;
 };
 
 class NoDiscount : public price_state{
@@ -13,6 +15,10 @@ public:
 	float get_cost(float sum)
 	{
 		return sum;
+	}
+	string get_state()
+	{
+		return "Скидок нет";
 	}
 };
 
@@ -22,6 +28,10 @@ public:
 	{
 		return sum * 0.9f;
 	}
+	string get_state()
+	{
+		return "Активирована скидка 10%";
+	}
 };
 
 class Discount25 : public price_state
@@ -30,6 +40,10 @@ public:
 	float get_cost(float sum)
 	{
 		return sum * 0.75f;
+	}
+	string get_state()
+	{
+		return "Активирована скидка 25%";
 	}
 };
 
@@ -91,7 +105,7 @@ public:
 		change_state();
 	}
 
-	float get_cost()
+	float get_cost() const
 	{
 		float res = 0;
 		for (auto& x : ord) 
@@ -110,6 +124,11 @@ public:
 	map<menu_position, int>& get_order()
 	{
 		return ord;
+	}
+
+	string get_discount()
+	{
+		return state->get_state();
 	}
 
 

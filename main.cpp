@@ -2,9 +2,16 @@
 #include "pizza_builder.h"
 #include "pizza_place.h"
 #include "order.h"
-list<string> pizza_place::ings = { "Маргарита", "Пепперони", "Томаты", "Томатный соус", "Базилик", "Пармезан", "Эмменталь", "Горгонзола"};
-
-void main_menu();
+map<int, string> pizza_place::ings = {
+    {1, "Моцарела"},
+    {2, "Пепперони"},
+    {3, "Томаты"},
+    {4, "Томатный соус"},
+    {5, "Базилик"},
+    {6, "Пармезан"},
+    {7, "Эмменталь"},
+    {8, "Горгонзола"}
+};
 
 int main()
 {
@@ -16,9 +23,4 @@ int main()
 	pizza_place place;
 	place.take_an_order(us);
 	
-}
-
-void main_menu()
-{
-
 }

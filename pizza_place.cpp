@@ -1,5 +1,6 @@
 ﻿#include "pizza_place.h"
 #include "pizza_builder.h"
+#include "decorator.h"
 
 void pizza_place::take_an_order(user& us)
 {
@@ -10,6 +11,7 @@ void pizza_place::take_an_order(user& us)
 		cout << "========= Меню заказа =========" << endl;
 		cout << "Выберете действие:" << endl;
 		cout << "1|Выбрать пиццу из меню\n2|Собрать свою пиццу\n3|Выбрать сетт пицц\n4|Увидеть заказ" << endl;
+		cout << "===============================" << endl;
 		enter_num(mang, 1);	if (mang == 0) return;
 
 		switch (mang)
@@ -17,6 +19,14 @@ void pizza_place::take_an_order(user& us)
 		case 1:
 		{
 			take_a_ready_variant();
+		}break;
+		case 2:
+		{
+			pizza_builder builder;
+			director dir;
+
+			pizza* p = new decorator(dir.make_base(&builder));
+			decorate_pizza(p);
 		}break;
 		case 3:
 		{
@@ -36,14 +46,75 @@ void pizza_place::decorate_pizza(pizza* _p)
 {
 	while (true)
 	{
-		cout << "Выбирете, что вы хотите добавить" << endl;
-		
-		short ind = 1;
+		system("cls");
+		cout << "Выбирете, что вы хотите добавить" << endl; color(MAGENTA);
+		cout << "0 - подтвердить выбор, 100 - отмена" << endl; color(WHITE);
+		cout << "==============================" << endl;
+		short mang = -1;
 		for (const auto& x : ings)
 		{
-			cout << ind << "|" << x << endl;
+			cout << x.first << "|" << x.second << endl;
 		}
-		system("pause");
+		cout << "==============================" << endl;
+		_p->show();
+		cout << "==============================" << endl;
+		enter_num(mang, 1);
+		try {
+			if (!(mang >= 0 and mang <= ings.size() or mang == 100)) throw false;
+
+			switch (mang)
+			{
+			case 1:
+			{
+				_p = new mozzarella_decorator(_p);
+			}break;
+			case 2:
+			{
+				_p = new pepperoni_decorator(_p);
+			}break;
+			case 3:
+			{
+				_p = new tomatoes_decorator(_p);
+			}break;
+			case 4:
+			{
+				_p = new tomato_sauce_decorator(_p);
+			}break;
+			case 5:
+			{
+				_p = new basil_decorator(_p);
+			}break;
+			case 6:
+			{
+				_p = new parmesan_decorator(_p);
+			}break;
+			case 7:
+			{
+				_p = new emmental_decorator(_p);
+			}break;
+			case 8:
+			{
+				_p = new gorgonzola_decorator(_p);
+			}break;
+			case 0:
+			{
+				ord.add(_p);
+				return;
+			}break;
+			case 100:
+			{
+				delete _p;
+				return;
+			}break;
+			}
+		}
+		catch (bool err)
+		{
+			color(YELLOW);
+			cout << "Пожалуйста, выберете пункт из меню" << endl; Sleep(1500); color(WHITE);
+		}
+
+		
 	}
 	
 }
@@ -58,8 +129,8 @@ void pizza_place::take_a_ready_variant()
 		cout << "Выберете пиццу:" << endl;
 		cout << "1|Пепперони\n2|Маргарита\n3|4 сыра" << endl;
 
-		cout << "===============================" << endl;
-		cout << "0 - выйти" << endl;
+		cout << "===============================" << endl; color(MAGENTA);
+		cout << "0 - выйти" << endl; color(WHITE);
 		cout << "===============================" << endl;
 		enter_num(mang, 1); if (mang == 0) return;
 		pizza* p = nullptr;
@@ -107,7 +178,8 @@ void pizza_place::take_a_ready_variant()
 			color(YELLOW);
 			cout << "Пожалуйста, выберете пункт из меню" << endl; Sleep(1500); color(WHITE);
 		}
-		
+		system("cls"); color(GREEN);
+		cout << "Добавлено!" << endl; color(WHITE); Sleep(300);
 	}
 }
 
@@ -120,24 +192,43 @@ void pizza_place::take_a_combo()
 		cout << "========= Меню заказа =========" << endl;
 		cout << "Выберете кобмо:" << endl;
 		cout << "1|12 сыров\n2|Много мяса\n3|Угоди всем" << endl;
-		cout << "0 - выйти" << endl;
+		cout << "===============================" << endl; color(MAGENTA);
+		cout << "0 - выйти" << endl; color(WHITE);
+		cout << "===============================" << endl;
 		enter_num(mang, 1); if (mang == 0) return;
+
+		pizza_builder builder;
+		director dir;
+		combo* cmb = new combo;
 
 		switch (mang)
 		{
 		case 1:
-		{
-			/*order.push_back(new twelve_cheeses);*/
+		{	
+			cmb->set_name("Комбо \"12 сыров\"");
+			cmb->add(dir.make_four_cheeses(&builder));
+			cmb->add(dir.make_four_cheeses(&builder));
+			cmb->add(dir.make_four_cheeses(&builder));
 		}break;
 		case 2:
 		{
-
+			cmb->set_name("Комбо \"много мяса\"");
+			cmb->add(dir.make_pepperoni(&builder));
+			cmb->add(dir.make_pepperoni(&builder));
+			cmb->add(dir.make_pepperoni(&builder));
 		}break;
 		case 3:
 		{
-
+			cmb->set_name("Комбо \"угоди весм\"");
+			cmb->add(dir.make_four_cheeses(&builder));
+			cmb->add(dir.make_pepperoni(&builder));
+			cmb->add(dir.make_margarita(&builder));
 		}break;
 		}
+
+		ord.add(cmb);
+		system("cls"); color(GREEN);
+		cout << "Добавлено!" << endl; color(WHITE); Sleep(300);
 	}
 }
 
@@ -163,13 +254,15 @@ void pizza_place::see_the_order(user& us)
 
 		}
 
-		cout << "=============================" << endl;
-		cout << "Итоговая стоимость: " << ord.get_cost() << endl;
+		cout << "=============================" << endl; color(CYAN);
+		cout << "Итоговая стоимость: " << ord.get_cost() << "\t"; color(GREEN);
+		cout << ord.get_discount() << endl; color(WHITE);
 		cout << "=============================" << endl;
 
 		short mang = -1;
 		cout << "Выберете действие: " << endl;
 		cout << "1|Подтвредить заказ\n2|Удалить позицию\n3|В меню" << endl;
+		cout << "=============================" << endl;
 		enter_num(mang, 1);
 
 		switch (mang)
@@ -274,6 +367,7 @@ bool pizza_place::remove_position()
 
 		cout << "Укажите индекс удаляемой позиции" << endl;
 		cout << "0 - отмена" << endl;
+		cout << "=============================" << endl;
 		enter_num(to_del, 1);
 
 		if (to_del == 0) return false;

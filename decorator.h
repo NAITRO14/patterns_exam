@@ -10,17 +10,28 @@ protected:
 public:
 	decorator(pizza* _p) : p(_p) 
 	{
-		if (p->get_name().empty())
-		{
+		if (!p) {
 			name = "Своя пицца";
 			return;
 		}
-		else
-		{
-			name = p->get_name() + " + добавки";
+
+		string base_name = p->get_name();
+		if (base_name.empty()) {
+			name = "Своя пицца";
 		}
-		
+		else if (base_name.find(" + добавки") == string::npos and base_name.find("Своя пицца") == string::npos) {
+			name = base_name + " + добавки";
+		}
+		else {
+			name = base_name;
+		}
 	}
+
+	pizza* get_prev()
+	{
+		return p;
+	}
+	
 	decorator() : p(nullptr) {}
 	~decorator() override {
 		delete p;

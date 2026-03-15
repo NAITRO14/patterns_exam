@@ -9,7 +9,7 @@ protected:
 	string name;
 	float cost;
 public:
-	virtual void show() {};
+	virtual void show() const {};
 	virtual float get_cost() const { return cost; }
 	virtual string get_name() const { return name; }
 	virtual map<ingridient, int> get_ingridients() const { map<ingridient, int> tmp; return tmp; }; // пустая реализация, чтобы не быть абстарктным
@@ -40,9 +40,11 @@ public:
 		}
 	}
 
-	void show()
+	void show() const override
 	{
-		cout << "Состав пиццы \"" << this->get_name() << "\"" << endl;
+		color(YELLOW);
+		cout << "Состав пиццы \"" << this->get_name() << "\"" << endl; color(WHITE);
+		cout << "==============================" << endl;
 		for (auto& x : this->get_ingridients())
 		{
 			cout << x.first << " " << x.second << " шт." << endl;
@@ -58,7 +60,7 @@ public:
 	void set_name(string _name) { name = _name; }
 	void set_cost(float _cost) { cost = _cost; }
 
-	string get_name() { return name; }
+	string get_name() const { return name; }
 	float get_cost() const { return cost; }
 };
 
@@ -72,7 +74,7 @@ public:
 	void add(menu_position* pos)
 	{
 		poss.push_back(pos);
-		cost += pos->get_cost();
+		cost += pos->get_cost() * 0.9;
 	}
 
 	void show()
@@ -100,9 +102,8 @@ public:
 	}
 
 public:
-	string get_name() { return name; }
 	void set_name(string _name) { name = _name; }
-	map<ingridient, int> get_ingridients()
+	map<ingridient, int> get_ingridients() const
 	{
 		map<ingridient, int> ings;
 
