@@ -386,6 +386,12 @@ bool pizza_place::remove_position()
 	return true;
 }
 
+void pizza_place::print_the_bill()
+{
+	ofstream f("bill");
+	
+}
+
 bool pizza_place::payment(user&us, float _sum)
 {
 	try {

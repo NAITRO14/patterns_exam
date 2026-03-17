@@ -4,6 +4,7 @@
 #include <windows.h>
 #include <map>
 #include <list>
+#include <fstream>
 using namespace std;
 
 enum Color {

@@ -21,6 +21,7 @@ private:
 	void new_session();
 
 	bool remove_position();
+	void print_the_bill();
 
 };
 
