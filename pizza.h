@@ -40,6 +40,9 @@ public:
 		}
 	}
 
+	//переопределится только в декораторе !
+	virtual pizza* get_prev() const { return nullptr; }
+
 	void show() const override
 	{
 		color(YELLOW);
@@ -74,7 +77,7 @@ public:
 	void add(menu_position* pos)
 	{
 		poss.push_back(pos);
-		cost += pos->get_cost() * 0.9;
+		cost += pos->get_cost();
 	}
 
 	void show()
@@ -124,5 +127,10 @@ public:
 			
 		}
 		return ings;
+	}
+
+	float get_cost() const override
+	{
+		return cost * 0.9;
 	}
 };

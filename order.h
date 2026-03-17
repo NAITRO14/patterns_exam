@@ -61,7 +61,7 @@ public:
 
 class order
 {
-	map<menu_position, int> ord;
+	map<string, pair<menu_position*, int>> ord;
 	price_state* state;
 private:
 	void change_state()
@@ -69,7 +69,7 @@ private:
 		int size = 0;
 		for (auto it = ord.begin(); it != ord.end(); ++it)
 		{
-			size += it->second;
+			size += it->second.second;
 		}
 
 		state = state_fabric::get_state(size);
@@ -78,25 +78,25 @@ public:
 	order() { state = state_fabric::get_state(0); }
 	void add(menu_position* pos)
 	{
-		auto it = ord.find(*pos);
+		auto it = ord.find(pos->get_name());
 		if (it != ord.end())
 		{
-			it->second++;
+			it->second.second++;
 		}
 		else
 		{
-			ord[*pos] = 1;
+			ord[pos->get_name()] = make_pair(pos, 1);
 		}
 		
 
 		change_state();
 	}
 
-	void remove_pos(map<menu_position, int>::iterator& it)
+	void remove_pos(map<string, pair<menu_position*, int>>::iterator& it)
 	{
-		if (it->second > 1)
+		if (it->second.second > 1)
 		{
-			it->second--;
+			it->second.second--;
 		}
 		else
 		{
@@ -105,12 +105,21 @@ public:
 		change_state();
 	}
 
+	void show_position(map<string, pair<menu_position*, int>>::iterator& it)
+	{
+		auto mp = it->second.first->get_ingridients();
+		for (auto ing_it = mp.begin(); ing_it != mp.end(); ++ing_it)
+		{
+			cout << ing_it->first.get_name() << "\tx" << ing_it->second << endl;
+		}
+	}
+
 	float get_cost() const
 	{
 		float res = 0;
 		for (auto& x : ord) 
 		{
-			res += x.first.get_cost() * x.second;
+			res += x.second.first->get_cost() * x.second.second;
 		}
 
 		return state->get_cost(res);
@@ -121,7 +130,7 @@ public:
 		return ord.empty();
 	}
 
-	map<menu_position, int>& get_order()
+	map<string, pair<menu_position*, int>>& get_order()
 	{
 		return ord;
 	}

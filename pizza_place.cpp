@@ -27,6 +27,9 @@ void pizza_place::take_an_order(user& us)
 
 			pizza* p = new decorator(dir.make_base(&builder));
 			decorate_pizza(p);
+
+			system("cls"); color(GREEN);
+			cout << "Добавлено!" << endl; color(WHITE); Sleep(300);
 		}break;
 		case 3:
 		{
@@ -48,7 +51,7 @@ void pizza_place::decorate_pizza(pizza* _p)
 	{
 		system("cls");
 		cout << "Выбирете, что вы хотите добавить" << endl; color(MAGENTA);
-		cout << "0 - подтвердить выбор, 100 - отмена" << endl; color(WHITE);
+		cout << "0 - подтвердить выбор, 100 - отмена, 101 - отменить последний ингридиент" << endl; color(WHITE);
 		cout << "==============================" << endl;
 		short mang = -1;
 		for (const auto& x : ings)
@@ -58,9 +61,10 @@ void pizza_place::decorate_pizza(pizza* _p)
 		cout << "==============================" << endl;
 		_p->show();
 		cout << "==============================" << endl;
+
 		enter_num(mang, 1);
 		try {
-			if (!(mang >= 0 and mang <= ings.size() or mang == 100)) throw false;
+			if (!(mang >= 0 and mang <= ings.size() or mang == 100 or mang == 101)) throw false;
 
 			switch (mang)
 			{
@@ -105,6 +109,13 @@ void pizza_place::decorate_pizza(pizza* _p)
 			{
 				delete _p;
 				return;
+			}break;
+			case 101:
+			{
+				if (_p->get_prev() != nullptr and !_p->get_prev()->get_name().empty())
+				{
+					_p = _p->get_prev();
+				}	
 			}break;
 			}
 		}
@@ -171,6 +182,10 @@ void pizza_place::take_a_ready_variant()
 			{
 				ord.add(p);
 			}break;
+			default:
+			{
+				return;
+			}break;
 			}
 		}
 		catch (bool err)
@@ -212,14 +227,14 @@ void pizza_place::take_a_combo()
 		}break;
 		case 2:
 		{
-			cmb->set_name("Комбо \"много мяса\"");
+			cmb->set_name("Комбо \"Много мяса\"");
 			cmb->add(dir.make_pepperoni(&builder));
 			cmb->add(dir.make_pepperoni(&builder));
 			cmb->add(dir.make_pepperoni(&builder));
 		}break;
 		case 3:
 		{
-			cmb->set_name("Комбо \"угоди весм\"");
+			cmb->set_name("Комбо \"Угоди всем\"");
 			cmb->add(dir.make_four_cheeses(&builder));
 			cmb->add(dir.make_pepperoni(&builder));
 			cmb->add(dir.make_margarita(&builder));
@@ -248,7 +263,7 @@ void pizza_place::see_the_order(user& us)
 			short ind = 1;
 			for (auto it = ord.get_order().begin(); it != ord.get_order().end(); ++it)
 			{
-				cout << ind << "|" << it->first.get_name() << "\tx" << it->second << endl;
+				cout << ind << "|" << it->second.first->get_name() << "\tx" << it->second.second << endl;
 				ind += 1;
 			}
 
@@ -261,7 +276,7 @@ void pizza_place::see_the_order(user& us)
 
 		short mang = -1;
 		cout << "Выберете действие: " << endl;
-		cout << "1|Подтвредить заказ\n2|Удалить позицию\n3|В меню" << endl;
+		cout << "1|Подтвредить заказ\n2|Удалить позицию\n3|Подробнее о позиции\n4|В меню" << endl;
 		cout << "=============================" << endl;
 		enter_num(mang, 1);
 
@@ -280,7 +295,7 @@ void pizza_place::see_the_order(user& us)
 
 			float final_sum = 0;
 			for (auto it = ord.get_order().begin(); it != ord.get_order().end(); ++it) {
-				final_sum += it->first.get_cost();
+				final_sum += it->second.first->get_cost();
 			}
 
 			try {
@@ -303,6 +318,7 @@ void pizza_place::see_the_order(user& us)
 
 			system("cls"); color(GREEN);
 			cout << "Оплачено!" << endl; color(WHITE); Sleep(300);
+			print_the_bill();
 
 			new_session();
 			return;
@@ -323,11 +339,55 @@ void pizza_place::see_the_order(user& us)
 		}break;
 		case 3:
 		{
+			short mang = -1;
+			while (true)
+			{
+				system("cls");
+				show_ord();
+
+				cout << "Укажите индекс позиции для обзора" << endl;
+				cout << "0 - отмена" << endl;
+				cout << "=============================" << endl;
+				enter_num(mang, 1);
+				if (mang == 0) break;
+
+				system("cls");
+				
+				short cnt = 0;
+				for (auto it = ord.get_order().begin(); it != ord.get_order().end(); ++it) {
+					if (cnt == mang - 1) {
+						cout << "Содержимое позции \"" << it->first << "\"" << endl;
+						cout << "=============================" << endl;
+
+						ord.show_position(it);
+						break;
+					}
+					cnt += 1;
+				}
+				cout << "=============================" << endl;
+				system("pause");
+			}
+			
+		}break;
+		case 4:
+		{
 			return;
 		}break;
 		}
 	}
 	
+}
+
+void pizza_place::show_ord()
+{
+	cout << "========= Ваш заказ =========" << endl;
+	short ind = 1;
+	for (auto it = ord.get_order().begin(); it != ord.get_order().end(); ++it)
+	{
+		cout << ind << "|" << it->second.first->get_name() << "\tx" << it->second.second << endl;
+		ind += 1;
+	}
+	cout << "=============================" << endl;
 }
 
 void pizza_place::new_session()
@@ -356,14 +416,7 @@ bool pizza_place::remove_position()
 	while (true)
 	{
 		system("cls");
-		cout << "========= Ваш заказ =========" << endl;
-		short ind = 1;
-		for (auto it = ord.get_order().begin(); it != ord.get_order().end(); ++it)
-		{
-			cout << ind << "|" << it->first.get_name() << "\tx" << it->second << endl;
-			ind += 1;
-		}
-		cout << "=============================" << endl;
+		show_ord();
 
 		cout << "Укажите индекс удаляемой позиции" << endl;
 		cout << "0 - отмена" << endl;
@@ -388,8 +441,20 @@ bool pizza_place::remove_position()
 
 void pizza_place::print_the_bill()
 {
-	ofstream f("bill");
+	ofstream f("bill.txt");
+	f << "ЧЕК" << endl;
+	f << "====================" << endl;
+
+	auto rdr = ord.get_order();
 	
+
+	for (auto it = rdr.begin(); it != rdr.end(); ++it)
+	{
+		f << it->first << "\tx" << it->second.second << endl;
+	}
+	f << "====================" << endl;
+	f << "ИТОГ: " << ord.get_cost() << endl;
+	f << "====================" << endl;
 }
 
 bool pizza_place::payment(user&us, float _sum)

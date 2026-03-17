@@ -16,6 +16,7 @@ private:
 	void take_a_ready_variant();
 	void take_a_combo();
 	void see_the_order(user& us);
+	void show_ord();
 
 	bool payment(user&us, float _sum);
 	void new_session();

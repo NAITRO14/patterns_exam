@@ -27,7 +27,7 @@ public:
 		}
 	}
 
-	pizza* get_prev()
+	pizza* get_prev() const override
 	{
 		return p;
 	}

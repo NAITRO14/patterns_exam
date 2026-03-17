@@ -98,7 +98,7 @@ public:
 	pizza* make_four_cheeses(pizza_builder* builder)
 	{
 		make_base(builder);
-		builder->get_pizza()->set_name("4 сыра");
+		builder->get_pizza()->set_name("Пицца \"4 сыра\"");
 
 		builder->add_mozzarella();
 		builder->add_parmesan();
@@ -111,7 +111,7 @@ public:
 	pizza* make_pepperoni(pizza_builder* builder)
 	{
 		make_base(builder);
-		builder->get_pizza()->set_name("Пепперони");
+		builder->get_pizza()->set_name("Пицца \"Пепперони\"");
 
 		builder->add_pepperoni();
 		builder->add_mozzarella();
@@ -123,7 +123,7 @@ public:
 	pizza* make_margarita(pizza_builder* builder)
 	{
 		make_base(builder);
-		builder->get_pizza()->set_name("Маргарита");
+		builder->get_pizza()->set_name("Пицца \"Маргарита\"");
 
 		builder->add_mozzarella();
 		builder->add_tomato_sauce();
