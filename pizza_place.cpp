@@ -103,11 +103,13 @@ void pizza_place::decorate_pizza(pizza* _p)
 			case 0:
 			{
 				ord.add(_p);
+				system("cls"); color(GREEN);
+				cout << "Добавлено!" << endl; color(WHITE); Sleep(300);
 				return;
 			}break;
 			case 100:
 			{
-				delete _p;
+				//delete _p;
 				return;
 			}break;
 			case 101:
@@ -166,35 +168,40 @@ void pizza_place::take_a_ready_variant()
 		}
 
 		try{
-			if (p == nullptr) throw false;
-			system("cls"); short choose = -1;
-			cout << "Желаете какие-нибудь добавки к пицце?" << endl;
-			cout << "1|Да\n2|Нет" << endl;
-			enter_num(choose, 1);
+			while (true)
+			{
+				if (p == nullptr) throw false;
+				system("cls"); short choose = -1;
+				cout << "Желаете какие-нибудь добавки к пицце?" << endl;
+				cout << "1|Да\n2|Нет" << endl;
+				enter_num(choose, 1);
 
-			switch (choose)
-			{
-			case 1:
-			{
-				decorate_pizza(p);
-			}break;
-			case 2:
-			{
-				ord.add(p);
-			}break;
-			default:
-			{
-				return;
-			}break;
-			}
+				switch (choose)
+				{
+				case 1:
+				{
+					decorate_pizza(p);
+				}break;
+				case 2:
+				{
+					ord.add(p);
+					system("cls"); color(GREEN);
+					cout << "Добавлено!" << endl; color(WHITE); Sleep(300);
+					return; // выйти после добавления
+				}break;
+				default:
+				{
+					return;
+				}break;
+				}
+			}	
 		}
 		catch (bool err)
 		{
 			color(YELLOW);
 			cout << "Пожалуйста, выберете пункт из меню" << endl; Sleep(1500); color(WHITE);
 		}
-		system("cls"); color(GREEN);
-		cout << "Добавлено!" << endl; color(WHITE); Sleep(300);
+		
 	}
 }
 
@@ -206,7 +213,7 @@ void pizza_place::take_a_combo()
 		system("cls");
 		cout << "========= Меню заказа =========" << endl;
 		cout << "Выберете кобмо:" << endl;
-		cout << "1|12 сыров\n2|Много мяса\n3|Угоди всем" << endl;
+		cout << "1|12 сыров(3 пиццы \"4 сыра\")\n2|Много мяса(3 пиццы \"Пепперони\")\n3|Угоди всем(3 разных вида пицц)" << endl;
 		cout << "===============================" << endl; color(MAGENTA);
 		cout << "0 - выйти" << endl; color(WHITE);
 		cout << "===============================" << endl;
@@ -241,9 +248,19 @@ void pizza_place::take_a_combo()
 		}break;
 		}
 
-		ord.add(cmb);
-		system("cls"); color(GREEN);
-		cout << "Добавлено!" << endl; color(WHITE); Sleep(300);
+		try {
+			if (cmb->is_empty()) throw false;
+			ord.add(cmb);
+			system("cls"); color(GREEN);
+			cout << "Добавлено!" << endl; color(WHITE); Sleep(300);
+			return;
+		}
+		catch (bool)
+		{
+			system("cls"); color(YELLOW);
+			cout << "Введите корректный номер позиции!" << endl; color(WHITE); Sleep(1500);
+		}
+		
 	}
 }
 

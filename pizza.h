@@ -14,6 +14,7 @@ public:
 	virtual string get_name() const { return name; }
 	virtual map<ingridient, int> get_ingridients() const { map<ingridient, int> tmp; return tmp; }; // пустая реализация, чтобы не быть абстарктным
 	virtual ~menu_position() = default;
+	virtual void show_ingridients() const {}
 
 	bool operator<(const menu_position& other) const
 	{
@@ -59,6 +60,18 @@ public:
 	pizza() { name = ""; cost = 0; }
 
 	map<ingridient, int> get_ingridients() const { return ings; }
+	void show_ingridients() const override
+	{
+		auto ings = this->get_ingridients();
+		short ind = 1;
+
+		cout << "Пицца \"" << name << "\"" << " содержит:" << endl;
+		for (auto it = ings.begin(); it != ings.end(); ++it)
+		{
+			cout << ind << "|" << it->first << "\tx" << it->second << endl;
+			ind += 1;
+		}
+	}
 
 	void set_name(string _name) { name = _name; }
 	void set_cost(float _cost) { cost = _cost; }
@@ -91,15 +104,21 @@ public:
 		}
 	}
 
-	void show_ingridients()
+	void show_ingridients() const override
 	{
-		auto ings = this->get_ingridients();
 		short ind = 1;
 		
-		cout << "Комбо \"" << name << "\"" << " содержит:" << endl;
-		for (auto it = ings.begin(); it != ings.end(); ++it)
+		color(YELLOW);
+		cout << "Комбо \"" << name << "\"" << " содержит:" << endl; color(WHITE);
+		for (auto it : poss)
 		{
-			cout << ind << "|" << it->first << endl;
+			cout << "==============================" << endl;
+			cout << ind << "|" << it->get_name() << endl;
+			auto tmp = it->get_ingridients();
+			for (auto ings = tmp.begin(); ings != tmp.end(); ++ings)
+			{
+				cout << "\t*" << ings->first.get_name() << "\tx" << ings->second << endl;
+			}
 			ind += 1;
 		}
 	}
@@ -127,6 +146,11 @@ public:
 			
 		}
 		return ings;
+	}
+
+	bool is_empty()
+	{
+		return poss.empty();
 	}
 
 	float get_cost() const override

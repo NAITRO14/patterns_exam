@@ -107,11 +107,7 @@ public:
 
 	void show_position(map<string, pair<menu_position*, int>>::iterator& it)
 	{
-		auto mp = it->second.first->get_ingridients();
-		for (auto ing_it = mp.begin(); ing_it != mp.end(); ++ing_it)
-		{
-			cout << ing_it->first.get_name() << "\tx" << ing_it->second << endl;
-		}
+		it->second.first->show_ingridients();
 	}
 
 	float get_cost() const
