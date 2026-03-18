@@ -343,6 +343,11 @@ void pizza_place::see_the_order(user& us)
 			while (true)
 			{
 				system("cls");
+				if (ord.is_empty()) {
+					color(YELLOW);
+					cout << "Заказ пуст"; Sleep(500); cout << "."; Sleep(400); cout << "."; Sleep(400); cout << "."; Sleep(400); color(WHITE);
+					break;
+				}
 				show_ord();
 
 				cout << "Укажите индекс позиции для обзора" << endl;
