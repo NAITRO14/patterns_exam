@@ -12,7 +12,7 @@ void pizza_place::take_an_order(user& us)
 		cout << "Выберете действие:" << endl;
 		cout << "1|Выбрать пиццу из меню\n2|Собрать свою пиццу\n3|Выбрать сетт пицц\n4|Увидеть заказ" << endl;
 		cout << "===============================" << endl;
-		enter_num(mang, 1);	if (mang == 0) return;
+		enter_num(mang, 1);
 
 		switch (mang)
 		{
@@ -181,6 +181,7 @@ void pizza_place::take_a_ready_variant()
 				case 1:
 				{
 					decorate_pizza(p);
+					return;
 				}break;
 				case 2:
 				{

@@ -88,7 +88,6 @@ public:
 			ord[pos->get_name()] = make_pair(pos, 1);
 		}
 		
-
 		change_state();
 	}
 
